@@ -1,100 +1,99 @@
-README.md
 Detecção de Fraudes em Cartões de Crédito com Python
 Sobre o projeto
 
 Este projeto tem como objetivo desenvolver modelos de Machine Learning para identificar transações fraudulentas em cartões de crédito.
 
-Foi utilizada uma base de dados real com 284.807 transações, contendo informações sobre valores, tempo e variáveis transformadas por PCA.
+Foi utilizada uma base de dados real com 284.807 transações, contendo apenas 492 fraudes.
 
-O principal desafio é o desbalanceamento dos dados: aproximadamente 99,83% das transações são normais e apenas 0,17% são fraudulentas.
+O principal desafio é o desbalanceamento dos dados: aproximadamente 99,83% das transações são legítimas e apenas 0,17% são fraudulentas.
 
-Por esse motivo, a acurácia não é suficiente para avaliar o desempenho dos modelos. O foco principal está nas métricas Recall, Precision e F1-score.
+Por isso, a acurácia isolada não é suficiente para avaliar os modelos.
 
+Tecnologias utilizadas
+Python
+Pandas
+NumPy
+Matplotlib
+Seaborn
+Scikit-learn
+XGBoost
+SHAP
+Imbalanced-learn
 Base de dados
 
 Dataset: Credit Card Fraud Detection
 
 A base contém:
 
-Time: tempo decorrido entre as transações.
+Time: tempo da transação.
 Amount: valor da transação.
-V1 até V28: variáveis transformadas por PCA.
-Class: classificação da transação (0 = normal; 1 = fraude).
-Tecnologias utilizadas
-Python
-Pandas
-NumPy
-Scikit-learn
-Matplotlib
-Seaborn
-XGBoost
-SHAP
-Etapas desenvolvidas
-Carregamento e exploração dos dados.
-Análise de valores ausentes.
-Análise da proporção de fraudes.
-Transformação logarítmica da variável Amount com np.log1p.
-Padronização das variáveis com StandardScaler.
-Separação dos dados em treino e teste utilizando stratify.
-Treinamento e comparação de modelos.
-Ajuste do limiar de decisão.
-Otimização de hiperparâmetros com GridSearchCV.
-Modelos avaliados
+V1 a V28: variáveis transformadas por PCA.
+Class: variável de classificação (0 = normal, 1 = fraude).
+Preparação dos dados
 
-Foram utilizados três algoritmos:
+Foram realizadas as seguintes etapas:
+
+Carregamento dos dados com Pandas.
+Análise exploratória.
+Verificação de valores ausentes.
+Análise da proporção de fraudes.
+Transformação logarítmica do valor das transações com NumPy.
+Padronização com StandardScaler.
+Separação entre treino e teste utilizando stratify.
+Modelos desenvolvidos
+
+Foram treinados e comparados três algoritmos:
 
 Regressão Logística.
 Random Forest.
 XGBoost.
-Resultados obtidos
-Regressão Logística
-Precisão da classe fraude: 0,06
-Recall: 0,92
-F1-score: 0,11
-Random Forest
-Precisão da classe fraude: 0,91
-Recall: 0,79
-F1-score: 0,84
-XGBoost
-Precisão da classe fraude: 0,50
-Recall: 0,85
-F1-score: 0,63
-Random Forest com limiar 0,3
-Precisão: 0,83
-Recall: 0,85
-F1-score: 0,84
-Random Forest otimizado com GridSearchCV
 
-Melhores parâmetros encontrados:
+Também foram realizados ajustes no limiar de classificação e otimização de hiperparâmetros utilizando GridSearchCV.
 
-max_depth: 5
-min_samples_split: 2
-n_estimators: 100
+Comparação dos resultados
 
-Resultados no conjunto de teste:
+Resultados obtidos no conjunto de teste para a classe de fraude:
 
-Precisão: 0,27
-Recall: 0,89
-F1-score: 0,42
+Modelo	Precisão	Recall	F1-score
+Regressão Logística	0,06	0,92	0,11
+Random Forest	0,91	0,79	0,84
+XGBoost	0,50	0,85	0,63
+Random Forest (limiar 0,3)	0,83	0,85	0,84
+Random Forest otimizado	0,27	0,89	0,42
+Ajuste do limiar
 
-Recall médio na validação cruzada: 0,8579.
+Foi realizado um teste reduzindo o limiar de decisão de 0,5 para 0,3.
+
+O objetivo foi aumentar a capacidade de identificação de fraudes, mesmo com possível redução da precisão.
+
+Os resultados demonstraram o equilíbrio entre precisão e recall.
+
+Explicabilidade com SHAP
+
+Foi utilizada a biblioteca SHAP para interpretar as decisões do Random Forest otimizado.
+
+Foram analisadas 300 transações do conjunto de teste.
+
+Foram gerados gráficos de importância das variáveis e de impacto das características nas previsões.
+
+Essa análise permite compreender melhor quais variáveis influenciam as decisões do modelo.
 
 Conclusão
 
-O projeto demonstrou a importância de utilizar métricas adequadas para problemas com dados desbalanceados.
+O projeto demonstrou a importância de utilizar métricas adequadas em problemas com dados desbalanceados.
 
-A acurácia isoladamente pode esconder a dificuldade de identificar fraudes.
+A análise mostrou que modelos com alta acurácia podem apresentar comportamentos muito diferentes na identificação de fraudes.
 
-O ajuste do limiar de decisão e a utilização de pesos para a classe minoritária permitiram explorar diferentes relações entre precisão e recall.
+O Random Forest apresentou bons resultados de precisão e F1-score, enquanto o modelo otimizado priorizou o recall, identificando uma parcela maior das fraudes.
 
-Os resultados mostram que aumentar a identificação de fraudes pode gerar também mais falsos positivos, sendo necessário avaliar o equilíbrio entre essas métricas.
+O desenvolvimento permitiu aplicar conceitos de análise de dados, Machine Learning, avaliação de modelos e inteligência artificial explicável.
 
-Próximas melhorias
-Finalizar a interpretação das variáveis utilizando SHAP.
-Comparar técnicas de undersampling e oversampling.
-Testar novos hiperparâmetros.
-Desenvolver novas variáveis de comportamento das transações.
+Melhorias futuras
+Testar técnicas de undersampling e oversampling.
 Comparar outros algoritmos de classificação.
+Desenvolver variáveis comportamentais.
+Ampliar a otimização de hiperparâmetros.
+Investigar diferentes limiares de classificação.
 Autor
 
-Projeto desenvolvido como parte do desafio de Machine Learning da DIO.
+Projeto de Detecção de Anomalias em Transações em Python
